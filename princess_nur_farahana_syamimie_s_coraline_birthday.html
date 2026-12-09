@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Princess Nur Farahana Syamimie | Other World Edition</title>
+
+  <!-- Tailwind CSS for responsive layout utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Whimsical Coraline-inspired Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Henny+Penny&family=Mystery+Quest&family=Quicksand:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. CORALINE COLOR PALETTE & THEME VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-midnight: #0b0d1e;
+      --bg-twilight: #1e1b3a;
+      --portal-blue: #3a5ba0;
+      --portal-glow: #6495ed;
+      --raincoat-yellow: #f4c430;
+      --stitched-coral: #e06c75;
+      --parchment: #f3e5ab;
+      --parchment-dark: #dcc682;
+      --seeing-green: #2ecc71;
+      --wood-dark: #3b2314;
+      --wood-light: #5c3721;
+      --velvet-purple: #2c1638;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      width: 100vw;
+      overflow-x: hidden;
+      background: radial-gradient(circle at 50% 25%, #241e4e 0%, #12112b 55%, #070814 100%);
+      color: #f8f7ff;
+      font-family: 'Quicksand', sans-serif;
+      position: relative;
+    }
+
+    /* Whimsical Typography Classes */
+    .font-coraline {
+      font-family: 'Henny Penny', cursive;
+      letter-spacing: 0.04em;
+    }
+    .font-mystery {
+      font-family: 'Mystery Quest', cursive;
+      letter-spacing: 0.03em;
+    }
+    .font-letter {
+      font-family: 'Caveat', cursive;
+    }
+
+    /* ==========================================================================
+       2. ANIMATED OTHER WORLD NIGHT SKY & STITCHED BORDERS
+       ========================================================================== */
+    .stitched-box {
+      border: 2px dashed rgba(244, 196, 48, 0.55);
+      box-shadow:
+        0 0 0 4px rgba(11, 13, 30, 0.8),
+        0 0 0 6px rgba(224, 108, 117, 0.35),
+        0 20px 50px rgba(0, 0, 0, 0.75);
+    }
+
+    .stitched-card {
+      border: 2px dashed rgba(255, 255, 255, 0.35);
+      box-shadow: inset 0 0 20px rgba(0, 0, 0, 0.5), 0 10px 25px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Floating dust motes & stars canvas */
+    #sky-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ==========================================================================
+       3. GLOSSY 4-HOLE BLACK BUTTONS (INTERACTIVE SIGNATURE ELEMENT)
+       ========================================================================== */
+    .coraline-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 25%, #4a4a52 0%, #19191d 45%, #060608 100%);
+      border: 3px solid #2c2c34;
+      border-radius: 9999px;
+      color: #f4c430;
+      font-family: 'Mystery Quest', cursive;
+      cursor: pointer;
+      box-shadow:
+        0 6px 0 #050507,
+        0 10px 20px rgba(0, 0, 0, 0.75),
+        inset 0 2px 4px rgba(255, 255, 255, 0.32),
+        inset 0 -3px 6px rgba(0, 0, 0, 0.9);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.16s ease, filter 0.2s ease;
+    }
+
+    /* Inner rim of the black button */
+    .coraline-btn::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      border-radius: inherit;
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      pointer-events: none;
+    }
+
+    .coraline-btn:hover {
+      transform: translateY(-2px) rotate(-3deg) scale(1.04);
+      filter: brightness(1.15);
+      box-shadow:
+        0 8px 0 #050507,
+        0 14px 26px rgba(244, 196, 48, 0.25),
+        inset 0 2px 5px rgba(255, 255, 255, 0.4);
+    }
+
+    .coraline-btn:active {
+      transform: translateY(4px) rotate(2deg) scale(0.96);
+      box-shadow:
+        0 2px 0 #050507,
+        0 4px 10px rgba(0, 0, 0, 0.8),
+        inset 0 2px 4px rgba(0, 0, 0, 0.8);
+    }
+
+    /* 4-Hole Thread Cross SVG overlay inside round buttons */
+    .button-holes {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Round Keypad & Latch Black Buttons */
+    .black-button-round {
+      width: 62px;
+      height: 62px;
+      border-radius: 50%;
+    }
+
+    /* Pill-shaped Black Buttons for Actions & Navigation */
+    .black-button-pill {
+      border-radius: 9999px;
+      padding: 0.65rem 1.45rem;
+      gap: 0.65rem;
+    }
+
+    /* Mini 4-hole button badge used inside pill buttons */
+    .mini-black-button {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #444 0%, #09090b 80%);
+      border: 1.5px solid #3f3f46;
+      box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 2px 4px rgba(0, 0, 0, 0.8);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       4. PAGE TRANSITIONS & ANIMATIONS
+       ========================================================================== */
+    .page-section {
+      display: none;
+      opacity: 0;
+      transform: scale(0.97) translateY(10px);
+      transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 10;
+    }
+
+    .page-section.active {
+      display: flex;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    /* Swirling Portal Animation behind the Little Door */
+    @keyframes portalSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(180deg) scale(1.06); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+
+    .portal-swirl {
+      background: conic-gradient(
+        from 0deg,
+        #1e1b3a,
+        #3a5ba0,
+        #7f5af0,
+        #2cb67d,
+        #3a5ba0,
+        #1e1b3a
+      );
+      animation: portalSpin 10s linear infinite;
+    }
+
+    /* Wrong Passcode Shake Animation */
+    @keyframes doorShake {
+      0%, 100% { transform: translateX(0) rotate(0deg); }
+      15% { transform: translateX(-10px) rotate(-1.5deg); }
+      30% { transform: translateX(10px) rotate(1.5deg); }
+      45% { transform: translateX(-8px) rotate(-1deg); }
+      60% { transform: translateX(8px) rotate(1deg); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .shake-error {
+      animation: doorShake 0.55s ease-in-out;
+    }
+
+    /* Gentle Floating Motion for Coraline Stickers & Dragonflies */
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-9px) rotate(2deg); }
+    }
+
+    .float-slow {
+      animation: gentleFloat 4.5s ease-in-out infinite;
+    }
+
+    /* ==========================================================================
+       5. PAGE 3: ENCHANTED SEWING KIT BOX STYLES
+       ========================================================================== */
+    .sewing-box-container {
+      perspective: 1400px;
+    }
+
+    .sewing-box-lid {
+      transform-origin: top center;
+      transition: transform 0.95s cubic-bezier(0.34, 1.35, 0.64, 1), opacity 0.7s ease;
+    }
+
+    .sewing-box-open .sewing-box-lid {
+      transform: rotateX(105deg) translateY(-35px);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sewing-contents {
+      opacity: 0;
+      transform: translateY(25px) scale(0.95);
+      transition: opacity 0.8s ease 0.35s, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
+      pointer-events: none;
+    }
+
+    .sewing-box-open .sewing-contents {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    /* Aged Stitched Parchment Letter */
+    .parchment-paper {
+      background:
+        radial-gradient(circle at top left, rgba(255, 255, 255, 0.45), transparent 60%),
+        linear-gradient(135deg, #f7ecc1 0%, #edd99b 50%, #dec278 100%);
+      color: #2b1b12;
+      box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.65),
+        inset 0 0 25px rgba(139, 90, 43, 0.35);
+      border: 2px dashed #8b5a2b;
+    }
+
+    /* Custom Scrollbar inside Letter */
+    .parchment-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .parchment-scroll::-webkit-scrollbar-thumb {
+      background: #8b5a2b;
+      border-radius: 9999px;
+    }
+
+    /* ==========================================================================
+       6. SEEING STONE EASTER EGG MODE
+       ========================================================================== */
+    body.seeing-stone-active {
+      filter: grayscale(0.75) contrast(1.25) hue-rotate(85deg);
+    }
+
+    .secret-whisper {
+      position: fixed;
+      pointer-events: none;
+      font-family: 'Henny Penny', cursive;
+      color: #55efc4;
+      text-shadow: 0 0 12px #00b894, 0 0 24px #00cec9;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+      z-index: 45;
+    }
+
+    body.seeing-stone-active .secret-whisper {
+      opacity: 0.95;
+    }
+
+    /* Click sparkle star */
+    .click-sparkle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      animation: sparklePop 0.75s ease-out forwards;
+    }
+
+    @keyframes sparklePop {
+      0% { transform: translate(-50%, -50%) scale(0.4) rotate(0deg); opacity: 1; }
+      100% { transform: translate(-50%, -95%) scale(1.3) rotate(120deg); opacity: 0; }
+    }
+
+    /* Portrait Orientation Friendly Hint Banner */
+    @media (orientation: portrait) and (max-width: 768px) {
+      #rotate-banner {
+        display: flex !important;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col justify-between min-h-screen">
+
+  <!-- Animated Starry Other World Sky Background -->
+  <canvas id="sky-canvas"></canvas>
+
+  <!-- Subtle Landscape Recommendation Banner (only shows on narrow portrait phones) -->
+  <div id="rotate-banner" class="hidden fixed bottom-2 left-1/2 -translate-x-1/2 z-50 bg-[#1e1b3a]/95 border border-dashed border-[#f4c430] text-[#f4c430] px-4 py-1.5 rounded-full text-xs items-center gap-2 shadow-xl">
+    <span>📱↻ Rotate your screen to Landscape for the full Pink Palace experience!</span>
+  </div>
+
+  <!-- ========================================================================
+       HIDDEN SECRET WHISPERS (REVEALED BY THE GREEN SEEING STONE)
+       ======================================================================== -->
+  <div class="secret-whisper top-20 left-12 text-lg rotate-[-8deg]">✨ You are the brightest star in every world ✨</div>
+  <div class="secret-whisper bottom-24 left-16 text-base rotate-[6deg]">🖤 Happy 22nd Birthday, Princess Farahana! 🖤</div>
+  <div class="secret-whisper top-24 right-20 text-lg rotate-[7deg]">🗝️ Always stay curious, kind & whimsical 🗝️</div>
+  <div class="secret-whisper bottom-20 right-14 text-base rotate-[-5deg]">🪡 Made with Dania's love 🪡</div>
+
+  <!-- ========================================================================
+       TOP FLOATING HUD: SEEING STONE + CUSTOM MP3 MUSIC PLAYER (BLACK BUTTONS)
+       ======================================================================== -->
+  <header class="relative z-40 w-full px-4 sm:px-8 pt-3 pb-1 flex flex-wrap items-center justify-between gap-3">
+    <!-- Left: Interactive Green Triangle Seeing Stone -->
+    <div class="flex items-center gap-3">
+      <button id="seeing-stone-btn" onclick="toggleSeeingStone()" title="Peer through the Seeing Stone!"
+        class="group relative flex items-center gap-2 bg-[#141329]/90 hover:bg-[#1f1d40] border border-dashed border-[#2ecc71]/60 px-3 py-1.5 rounded-full transition shadow-lg cursor-pointer">
+        <!-- Custom SVG Green Triangle Seeing Stone -->
+        <svg class="w-7 h-7 transition-transform duration-300 group-hover:rotate-12" viewBox="0 0 64 64" fill="none">
+          <path d="M32 6 L58 54 Q60 58 55 58 L9 58 Q4 58 6 54 L32 6 Z" fill="#1e8449" stroke="#58d68d" stroke-width="3"/>
+          <circle cx="32" cy="40" r="8" fill="#0b0d1e" stroke="#a9dfbf" stroke-width="2.5"/>
+          <path d="M22 24 L27 29" stroke="#abebc6" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span class="text-xs sm:text-sm font-mystery text-[#58d68d] tracking-wide">Seeing Stone</span>
+      </button>
+
+      <!-- Quick Room Indicator -->
+      <span id="room-indicator" class="hidden md:inline-block text-xs uppercase tracking-widest text-[#f4c430]/80 bg-[#0b0d1e]/70 px-3 py-1 rounded-full border border-white/10">
+        Room I: The Little Door
+      </span>
+    </div>
+
+    <!-- Right: Custom MP3 Selector & Black Button Audio Controls -->
+    <div class="flex items-center gap-2 sm:gap-3 bg-[#141329]/90 border border-dashed border-[#f4c430]/40 px-3 py-1.5 rounded-full shadow-lg">
+      <!--
+        ====================================================================
+        HOW TO SET YOUR DEFAULT MP3 SONG DIRECTLY IN CODE:
+        Replace src="" below with your song filename, e.g. src="coraline-lullaby.mp3"
+        OR click the "Choose MP3" black button on the website to pick any MP3!
+        ====================================================================
+      -->
+      <audio id="bg-music" loop preload="auto" src="Exploration- Coraline Soundtrack.mp3"></audio>
+      <input type="file" id="mp3-file-input" accept="audio/*" class="hidden" onchange="handleMp3Upload(event)" />
+
+      <!-- Track Name Display -->
+      <span id="track-name" class="text-xs text-[#f3e5ab] max-w-[110px] sm:max-w-[160px] truncate font-medium">
+        No MP3 selected
+      </span>
+
+      <!-- Black Button: Choose MP3 File -->
+      <button onclick="document.getElementById('mp3-file-input').click()" class="coraline-btn black-button-pill !py-1.5 !px-3 text-xs">
+        <span class="mini-black-button">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5">
+            <circle cx="8" cy="8" r="2" fill="#000"/><circle cx="16" cy="8" r="2" fill="#000"/>
+            <circle cx="8" cy="16" r="2" fill="#000"/><circle cx="16" cy="16" r="2" fill="#000"/>
+            <line x1="8" y1="8" x2="16" y2="16" stroke="#e06c75" stroke-width="1.8"/>
+            <line x1="16" y1="8" x2="8" y2="16" stroke="#e06c75" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span>Choose MP3</span>
+      </button>
+
+      <!-- Black Button: Play / Pause -->
+      <button id="play-pause-btn" onclick="togglePlayMusic()" class="coraline-btn black-button-pill !py-1.5 !px-3 text-xs">
+        <span class="mini-black-button">
+          <svg viewBox="0 0 24 24" class="w-3.5 h-3.5">
+            <circle cx="8" cy="8" r="2" fill="#000"/><circle cx="16" cy="8" r="2" fill="#000"/>
+            <circle cx="8" cy="16" r="2" fill="#000"/><circle cx="16" cy="16" r="2" fill="#000"/>
+            <line x1="8" y1="8" x2="16" y2="16" stroke="#f4c430" stroke-width="1.8"/>
+            <line x1="16" y1="8" x2="8" y2="16" stroke="#f4c430" stroke-width="1.8"/>
+          </svg>
+        </span>
+        <span id="play-pause-label">Play</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       MAIN CONTENT AREA (3 LANDSCAPE PAGES)
+       ======================================================================== -->
+  <main class="relative z-10 flex-1 flex items-center justify-center w-full max-w-7xl mx-auto px-4 sm:px-8 py-2">
+
+    <!-- ======================================================================
+         PAGE 1: THE SECRET LITTLE DOOR (PASSCODE: 0912)
+         ====================================================================== -->
+    <section id="page-1" class="page-section active w-full flex-col lg:flex-row items-center justify-center gap-6 lg:gap-12">
+
+      <!-- Left Side: The Little Secret Door Illustration & Coraline Character PNG Slot -->
+      <div class="relative flex flex-col items-center justify-center w-full lg:w-5/12">
+        <!-- Mystical Little Door Frame -->
+        <div id="little-door-frame" class="relative w-64 sm:w-72 h-80 sm:h-96 rounded-t-full bg-[#191636] p-3 stitched-box flex items-center justify-center overflow-hidden">
+          <!-- Swirling Blue/Purple Other World Tunnel -->
+          <div id="portal-tunnel" class="absolute inset-3 rounded-t-full portal-swirl opacity-55 transition-all duration-700"></div>
+          <div class="absolute inset-5 rounded-t-full bg-[#0b0d1e]/75 backdrop-blur-[2px] border-2 border-[#f4c430]/40 flex flex-col items-center justify-center p-4 text-center">
+
+            <!-- Ornate Keyhole SVG -->
+            <svg class="w-16 h-24 mb-2 drop-shadow-[0_0_12px_rgba(244,196,48,0.65)]" viewBox="0 0 64 96" fill="none">
+              <path d="M32 8 C18 8 8 18 8 32 C8 42 14 50 22 54 L16 88 L48 88 L42 54 C50 50 56 42 56 32 C56 18 46 8 32 8 Z"
+                fill="#070812" stroke="#f4c430" stroke-width="3.5"/>
+              <circle cx="32" cy="31" r="7" fill="#3a5ba0" opacity="0.8"/>
+            </svg>
+
+            <p class="font-coraline text-lg sm:text-xl text-[#f4c430] leading-snug">
+              The Little Door
+            </p>
+            <p class="text-xs text-indigo-200/80 mt-1">
+              "Something wonderful waits for the birthday girl behind the door..."
+            </p>
+          </div>
+        </div>
+
+        <!--
+          ====================================================================
+          OPTIONAL CORALINE CHARACTER PNG PLACEHOLDER (PAGE 1)
+          To add your own Coraline / Black Cat PNG sticker:
+          1. Put your transparent PNG image in the same folder as this HTML file.
+          2. Replace the <svg> inside #coraline-sticker-1 with:
+             <img src="coraline-cat.png" alt="Coraline Character" class="w-28 h-28 object-contain" />
+          ====================================================================
+        -->
+        <div id="coraline-sticker-1" class="float-slow -mt-10 sm:-mt-12 ml-44 sm:ml-52 bg-[#141329]/90 border border-dashed border-[#f4c430]/50 rounded-2xl p-2 shadow-xl flex flex-col items-center" title="Optional: Replace with Coraline Character PNG">
+          <!-- Custom Black Cat with Button Eyes SVG -->
+          <svg class="w-20 h-20" viewBox="0 0 100 100" fill="none">
+            <!-- Cat Ears -->
+            <path d="M24 42 L18 14 L42 28 Z" fill="#111118" stroke="#3a5ba0" stroke-width="2"/>
+            <path d="M76 42 L82 14 L58 28 Z" fill="#111118" stroke="#3a5ba0" stroke-width="2"/>
+            <!-- Cat Head -->
+            <ellipse cx="50" cy="54" rx="30" ry="25" fill="#111118" stroke="#3a5ba0" stroke-width="2"/>
+            <!-- Glowing Blue Button Eyes -->
+            <circle cx="38" cy="50" r="8" fill="#3a5ba0" stroke="#93c5fd" stroke-width="1.5"/>
+            <circle cx="36" cy="48" r="1.3" fill="#0b0d1e"/><circle cx="40" cy="48" r="1.3" fill="#0b0d1e"/>
+            <circle cx="36" cy="52" r="1.3" fill="#0b0d1e"/><circle cx="40" cy="52" r="1.3" fill="#0b0d1e"/>
+            <circle cx="62" cy="50" r="8" fill="#3a5ba0" stroke="#93c5fd" stroke-width="1.5"/>
+            <circle cx="60" cy="48" r="1.3" fill="#0b0d1e"/><circle cx="64" cy="48" r="1.3" fill="#0b0d1e"/>
+            <circle cx="60" cy="52" r="1.3" fill="#0b0d1e"/><circle cx="64" cy="52" r="1.3" fill="#0b0d1e"/>
+            <!-- Nose & Whiskers -->
+            <polygon points="47,60 53,60 50,64" fill="#e06c75"/>
+            <path d="M22 58 L8 55 M22 63 L8 65 M78 58 L92 55 M78 63 L92 65" stroke="#94a3b8" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+          <span class="text-[10px] text-indigo-300/75"></span>
+        </div>
+      </div>
+
+      <!-- Right Side: Passcode Title, Display & 4-Hole Black Button Keypad -->
+      <div id="keypad-card" class="w-full lg:w-6/12 max-w-xl bg-[#161433]/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 stitched-box flex flex-col items-center text-center">
+        <span class="text-xs uppercase tracking-[0.22em] text-[#e06c75] font-bold mb-1">
+          ✦ Secret Invitation ✦
+        </span>
+        <h1 class="font-coraline text-2xl sm:text-3xl md:text-4xl text-[#f4c430] drop-shadow-[0_2px_10px_rgba(244,196,48,0.35)] leading-tight">
+          Enter Code to Enter Princess Birthday Party
+        </h1>
+        <p class="text-xs sm:text-sm text-indigo-200 mt-1.5">
+          Only those who know <strong class="text-[#f4c430]">Princess Nur Farahana Syamimie's</strong> special code may step through...
+        </p>
+
+        <!-- 4-Digit Button-Socket Code Display -->
+        <div class="my-4 flex items-center justify-center gap-3 sm:gap-4">
+          <div id="digit-0" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#090a17] border-2 border-dashed border-[#f4c430]/70 flex items-center justify-center text-2xl font-mystery text-[#f4c430] shadow-inner">•</div>
+          <div id="digit-1" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#090a17] border-2 border-dashed border-[#f4c430]/70 flex items-center justify-center text-2xl font-mystery text-[#f4c430] shadow-inner">•</div>
+          <div id="digit-2" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#090a17] border-2 border-dashed border-[#f4c430]/70 flex items-center justify-center text-2xl font-mystery text-[#f4c430] shadow-inner">•</div>
+          <div id="digit-3" class="w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-[#090a17] border-2 border-dashed border-[#f4c430]/70 flex items-center justify-center text-2xl font-mystery text-[#f4c430] shadow-inner">•</div>
+        </div>
+
+        <!-- Feedback / Wrong Code Warning Message Box -->
+        <div id="passcode-message" class="min-h-[28px] mb-3 text-xs sm:text-sm font-semibold text-[#e06c75] flex items-center justify-center">
+          <!-- Error or unlock message appears here -->
+        </div>
+
+        <!-- 4-Row Glossy Black Button Keypad (Landscape Compact Grid) -->
+        <div class="grid grid-cols-6 gap-2.5 sm:gap-3 justify-items-center">
+          <!-- Digits 1 to 6 -->
+          <button onclick="pressDigit('1')" class="coraline-btn black-button-round text-xl">1</button>
+          <button onclick="pressDigit('2')" class="coraline-btn black-button-round text-xl">2</button>
+          <button onclick="pressDigit('3')" class="coraline-btn black-button-round text-xl">3</button>
+          <button onclick="pressDigit('4')" class="coraline-btn black-button-round text-xl">4</button>
+          <button onclick="pressDigit('5')" class="coraline-btn black-button-round text-xl">5</button>
+          <button onclick="pressDigit('6')" class="coraline-btn black-button-round text-xl">6</button>
+
+          <!-- Digits 7, 8, 9, 0 + Clear + Unlock -->
+          <button onclick="pressDigit('7')" class="coraline-btn black-button-round text-xl">7</button>
+          <button onclick="pressDigit('8')" class="coraline-btn black-button-round text-xl">8</button>
+          <button onclick="pressDigit('9')" class="coraline-btn black-button-round text-xl">9</button>
+          <button onclick="pressDigit('0')" class="coraline-btn black-button-round text-xl">0</button>
+
+          <!-- Clear Black Button -->
+          <button onclick="clearDigits()" title="Clear Code" class="coraline-btn black-button-round text-sm !text-[#e06c75]">
+            Clear
+          </button>
+
+          <!-- Unlock Black Button -->
+          <button onclick="checkPasscode()" title="Unlock Door" class="coraline-btn black-button-round text-sm !text-[#2ecc71]">
+            Open
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 2: PRINCESS PORTRAIT & LIVE "TIME IN THIS WORLD" TIMER
+         ====================================================================== -->
+    <section id="page-2" class="page-section w-full flex-col lg:flex-row items-center justify-between gap-6 lg:gap-10">
+
+      <!-- Left Column: Vintage Stitched Portrait Frame for Her Picture -->
+      <div class="relative w-full lg:w-5/12 flex flex-col items-center justify-center">
+        <div class="relative bg-[#1b1738] p-4 sm:p-5 rounded-3xl stitched-box shadow-2xl max-w-sm w-full">
+          <!-- Corner Decorative Black Buttons on the Picture Frame -->
+          <span class="mini-black-button absolute -top-3 -left-3"></span>
+          <span class="mini-black-button absolute -top-3 -right-3"></span>
+          <span class="mini-black-button absolute -bottom-3 -left-3"></span>
+          <span class="mini-black-button absolute -bottom-3 -right-3"></span>
+
+          <!--
+            ==================================================================
+            HOW TO PUT HER PICTURE HERE (PAGE 2 PORTRAIT):
+            1. Put her picture (e.g., "farahana.jpg" or "farahana.png") in the
+               same folder as this HTML file.
+            2. In the <img> tag right below, change:
+               src="https://placehold.co/450x520/1e1b3a/f4c430?text=Put+Princess+Photo+Here"
+               to:
+               src="farahana.jpg"
+            ==================================================================
+          -->
+          <div class="relative overflow-hidden rounded-2xl border-2 border-[#f4c430]/50 aspect-[4/4.4] bg-[#121026]">
+            <img
+              id="princess-main-photo"
+              src="first.jpg"
+              onerror="this.src='https://placehold.co/450x500/1e1b3a/f4c430?text=Princess+Photo+Placeholder'"
+              alt="Princess Nur Farahana Syamimie"
+              class="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+            />
+            <!-- Subtle Bottom Ribbon Caption -->
+            <div class="absolute bottom-0 inset-x-0 bg-gradient-to-t from-[#0b0d1e] via-[#0b0d1e]/85 to-transparent pt-6 pb-2.5 px-3 text-center">
+              <p class="font-coraline text-base sm:text-lg text-[#f4c430]">
+                ✦ Princess Nur Farahana Syamimie ✦
+              </p>
+              <p class="text-[11px] text-indigo-200/80">Born December 9, 2004</p>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          ====================================================================
+          OPTIONAL CORALINE DOLL / DRAGONFLY PNG PLACEHOLDER (PAGE 2)
+          Replace the SVG below with <img src="coraline-doll.png" class="w-20 h-20 object-contain" />
+          ====================================================================
+        -->
+        <div class="float-slow hidden sm:flex items-center gap-2 mt-3 bg-[#141329]/85 border border-dashed border-[#e06c75]/50 px-3 py-1.5 rounded-full">
+          <svg class="w-6 h-6" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="32" cy="34" rx="4" ry="18" fill="#f4c430"/>
+            <ellipse cx="18" cy="26" rx="14" ry="5" transform="rotate(-15 18 26)" fill="#6495ed" fill-opacity="0.7"/>
+            <ellipse cx="46" cy="26" rx="14" ry="5" transform="rotate(15 46 26)" fill="#6495ed" fill-opacity="0.7"/>
+            <ellipse cx="19" cy="36" rx="12" ry="4" transform="rotate(10 19 36)" fill="#a78bfa" fill-opacity="0.7"/>
+            <ellipse cx="45" cy="36" rx="12" ry="4" transform="rotate(-10 45 36)" fill="#a78bfa" fill-opacity="0.7"/>
+          </svg>
+          <span class="text-xs text-indigo-200"></span>
+        </div>
+      </div>
+
+      <!-- Right Column: Birthday Greeting + Live Counter Since 9 December 2004 -->
+      <div class="w-full lg:w-7/12 bg-[#161433]/90 backdrop-blur-md rounded-3xl p-5 sm:p-8 stitched-box flex flex-col justify-between">
+        <div>
+          <div class="inline-flex items-center gap-2 bg-[#e06c75]/20 border border-[#e06c75]/50 px-3 py-1 rounded-full text-xs text-[#ffb4ba] font-semibold mb-2">
+            <span>🎂 December 9 Celebration</span>
+          </div>
+
+          <h2 class="font-coraline text-2xl sm:text-4xl text-[#f4c430] leading-snug">
+            Happy Birthday, Princess Nur Farahana Syamimie!
+          </h2>
+
+          <p class="text-xs sm:text-sm text-indigo-200 mt-2 leading-relaxed">
+            Every single second since <span class="text-[#f4c430] font-semibold">9 December 2004</span>, you have made this world brighter, warmer, and infinitely more magical. Look how long you have been blessing this universe:
+          </p>
+
+          <!-- LIVE REAL-TIME TIMER GRID -->
+          <div class="mt-5">
+            <p class="text-xs uppercase tracking-widest text-[#e06c75] font-bold mb-2.5">
+              ⏳ Time Princess Nur Farahana Syamimie Has Lived in This World:
+            </p>
+
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+              <!-- Years -->
+              <div class="bg-[#0d0e22] rounded-2xl p-2.5 sm:p-3 stitched-card text-center">
+                <div id="timer-years" class="font-mystery text-2xl sm:text-3xl text-[#f4c430]">00</div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-300 mt-0.5">Years</div>
+              </div>
+              <!-- Months -->
+              <div class="bg-[#0d0e22] rounded-2xl p-2.5 sm:p-3 stitched-card text-center">
+                <div id="timer-months" class="font-mystery text-2xl sm:text-3xl text-[#e06c75]">00</div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-300 mt-0.5">Months</div>
+              </div>
+              <!-- Days -->
+              <div class="bg-[#0d0e22] rounded-2xl p-2.5 sm:p-3 stitched-card text-center">
+                <div id="timer-days" class="font-mystery text-2xl sm:text-3xl text-[#6495ed]">00</div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-300 mt-0.5">Days</div>
+              </div>
+              <!-- Hours -->
+              <div class="bg-[#0d0e22] rounded-2xl p-2.5 sm:p-3 stitched-card text-center">
+                <div id="timer-hours" class="font-mystery text-2xl sm:text-3xl text-[#f4c430]">00</div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-300 mt-0.5">Hours</div>
+              </div>
+              <!-- Minutes -->
+              <div class="bg-[#0d0e22] rounded-2xl p-2.5 sm:p-3 stitched-card text-center">
+                <div id="timer-minutes" class="font-mystery text-2xl sm:text-3xl text-[#e06c75]">00</div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-300 mt-0.5">Minutes</div>
+              </div>
+              <!-- Seconds -->
+              <div class="bg-[#0d0e22] rounded-2xl p-2.5 sm:p-3 stitched-card text-center">
+                <div id="timer-seconds" class="font-mystery text-2xl sm:text-3xl text-[#2ecc71]">00</div>
+                <div class="text-[11px] uppercase tracking-wider text-indigo-300 mt-0.5">Seconds</div>
+              </div>
+            </div>
+
+            <!-- Total Days / Hours Milestone Line -->
+            <p id="total-days-text" class="text-xs text-indigo-300/85 mt-3 italic">
+              Calculating your grand adventure across the stars...
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Navigation Row with Black Buttons -->
+        <div class="mt-6 pt-4 border-t border-dashed border-white/15 flex flex-wrap items-center justify-between gap-3">
+          <button onclick="goToPage(1)" class="coraline-btn black-button-pill text-xs sm:text-sm !text-indigo-200">
+            <span class="mini-black-button">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5">
+                <circle cx="8" cy="8" r="2" fill="#000"/><circle cx="16" cy="8" r="2" fill="#000"/>
+                <circle cx="8" cy="16" r="2" fill="#000"/><circle cx="16" cy="16" r="2" fill="#000"/>
+                <line x1="8" y1="8" x2="16" y2="16" stroke="#6495ed" stroke-width="1.8"/>
+              </svg>
+            </span>
+            <span>← Lock Door</span>
+          </button>
+
+          <button onclick="goToPage(3)" class="coraline-btn black-button-pill text-sm sm:text-base font-bold">
+            <span>Open Your Sewing Kit Gift →</span>
+            <span class="mini-black-button">
+              <svg viewBox="0 0 24 24" class="w-3.5 h-3.5">
+                <circle cx="8" cy="8" r="2" fill="#000"/><circle cx="16" cy="8" r="2" fill="#000"/>
+                <circle cx="8" cy="16" r="2" fill="#000"/><circle cx="16" cy="16" r="2" fill="#000"/>
+                <line x1="8" y1="8" x2="16" y2="16" stroke="#f4c430" stroke-width="1.8"/>
+                <line x1="16" y1="8" x2="8" y2="16" stroke="#f4c430" stroke-width="1.8"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         PAGE 3: THE ENCHANTED SEWING KIT BOX (LETTER + PHOTO POLAROIDS)
+         ====================================================================== -->
+    <section id="page-3" class="page-section w-full flex-col items-center justify-center">
+
+      <div id="sewing-kit-wrapper" class="sewing-box-container relative w-full max-w-6xl">
+
+        <!-- ==================================================================
+             CLOSED SEWING KIT BOX LID (CLICK THE BIG BLACK BUTTON TO OPEN!)
+             ================================================================== -->
+        <div id="sewing-box-lid" class="sewing-box-lid relative mx-auto max-w-2xl rounded-3xl bg-gradient-to-b from-[#5c3721] via-[#432616] to-[#2e190e] p-6 sm:p-9 border-4 border-[#24130a] shadow-[0_25px_60px_rgba(0,0,0,0.85)] flex flex-col items-center text-center">
+          <!-- Gold / Stitched Brass Trim -->
+          <div class="w-full rounded-2xl border-2 border-dashed border-[#f4c430]/60 p-5 sm:p-7 bg-[#2c1638]/55 flex flex-col items-center">
+
+            <!-- Decorative Sewing Kit Spools & Needles SVG Header -->
+            <div class="flex items-center justify-center gap-4 mb-3">
+              <!-- Spool 1 (Coral Thread) -->
+              <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                <rect x="10" y="6" width="28" height="6" rx="2" fill="#d97706"/>
+                <rect x="10" y="36" width="28" height="6" rx="2" fill="#d97706"/>
+                <rect x="14" y="12" width="20" height="24" fill="#e06c75"/>
+                <path d="M14 16 L34 20 M14 22 L34 26 M14 28 L34 32" stroke="#fda4af" stroke-width="1.5"/>
+              </svg>
+
+              <span class="font-coraline text-2xl sm:text-3xl text-[#f4c430]">
+                The Enchanted Sewing Box
+              </span>
+
+              <!-- Spool 2 (Portal Blue Thread) -->
+              <svg class="w-10 h-10" viewBox="0 0 48 48" fill="none">
+                <rect x="10" y="6" width="28" height="6" rx="2" fill="#d97706"/>
+                <rect x="10" y="36" width="28" height="6" rx="2" fill="#d97706"/>
+                <rect x="14" y="12" width="20" height="24" fill="#3a5ba0"/>
+                <path d="M14 16 L34 20 M14 22 L34 26 M14 28 L34 32" stroke="#93c5fd" stroke-width="1.5"/>
+              </svg>
+            </div>
+
+            <p class="text-xs sm:text-sm text-amber-100/90 max-w-md mb-6">
+              Inside this velvet-lined box lies a stitched birthday letter and cherished memories crafted just for <strong class="text-[#f4c430]">Princess Nur Farahana Syamimie</strong>.
+            </p>
+
+            <!-- GIANT CENTERPIECE 4-HOLE BLACK BUTTON LATCH -->
+            <div class="relative flex flex-col items-center">
+              <!-- Leather Strap Behind Button -->
+              <div class="w-24 h-14 bg-[#1c0f08] rounded-b-2xl border-x-2 border-b-2 border-[#f4c430]/40 -mb-10"></div>
+
+              <button onclick="openSewingBox()" aria-label="Press Black Button to Open Sewing Kit"
+                class="coraline-btn w-24 h-24 sm:w-28 sm:h-28 rounded-full flex items-center justify-center group">
+                <!-- 4-Hole Thread Cross SVG -->
+                <svg class="w-14 h-14 transition-transform duration-300 group-hover:rotate-45" viewBox="0 0 64 64" fill="none">
+                  <circle cx="22" cy="22" r="4.5" fill="#050507" stroke="#3f3f46" stroke-width="1.5"/>
+                  <circle cx="42" cy="22" r="4.5" fill="#050507" stroke="#3f3f46" stroke-width="1.5"/>
+                  <circle cx="22" cy="42" r="4.5" fill="#050507" stroke="#3f3f46" stroke-width="1.5"/>
+                  <circle cx="42" cy="42" r="4.5" fill="#050507" stroke="#3f3f46" stroke-width="1.5"/>
+                  <!-- Stitched Red & Gold Thread -->
+                  <line x1="22" y1="22" x2="42" y2="42" stroke="#e06c75" stroke-width="3.5" stroke-linecap="round"/>
+                  <line x1="42" y1="22" x2="22" y2="42" stroke="#f4c430" stroke-width="3.5" stroke-linecap="round"/>
+                </svg>
+              </button>
+
+              <span class="mt-3 font-mystery text-sm sm:text-base text-[#f4c430] animate-pulse">
+                ▲ Press the Black Button Latch to Open ▲
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ==================================================================
+             OPENED SEWING BOX INTERIOR (REVEALS LETTER + MEMORY POLAROIDS)
+             ================================================================== -->
+        <div id="sewing-box-interior" class="sewing-contents hidden w-full bg-gradient-to-br from-[#2d183b]/95 via-[#1b1533]/95 to-[#120f24]/95 rounded-3xl p-4 sm:p-6 stitched-box shadow-2xl">
+
+          <!-- Interior Header Bar -->
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-4 border-b border-dashed border-[#f4c430]/35">
+            <div class="flex items-center gap-2">
+              <span class="mini-black-button"></span>
+              <h3 class="font-coraline text-xl sm:text-2xl text-[#f4c430]">
+                Treasures for Princess Nur Farahana Syamimie
+              </h3>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button onclick="closeSewingBox()" class="coraline-btn black-button-pill !py-1.5 !px-3.5 text-xs">
+                <span>Close Box Lid</span>
+              </button>
+              <button onclick="goToPage(2)" class="coraline-btn black-button-pill !py-1.5 !px-3.5 text-xs !text-indigo-200">
+                <span>← Back to Timer</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Landscape 2-Column Interior Layout: Left = Letter, Right = Polaroid Memories -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+
+            <!-- LEFT (7 Columns): Stitched Parchment Birthday Letter -->
+            <div class="lg:col-span-7 parchment-paper rounded-2xl p-5 sm:p-6 flex flex-col justify-between max-h-[62vh] overflow-y-auto parchment-scroll">
+              <!--
+                ==============================================================
+                CUSTOMIZE YOUR BIRTHDAY LETTER BELOW:
+                Edit any of the paragraphs inside this parchment box to write
+                your own personal birthday letter to Princess Farahana!
+                ==============================================================
+              -->
+              <div>
+                <div class="flex items-center justify-between border-b border-dashed border-[#8b5a2b]/50 pb-2 mb-3">
+                  <span class="font-coraline text-lg sm:text-xl text-[#5c2d16]">
+                    Dearest Princess Nur Farahana Syamimie,
+                  </span>
+                  <span class="text-xs font-semibold text-[#7c4726]">9 December</span>
+                </div>
+
+                <div class="font-letter text-xl sm:text-2xl leading-relaxed space-y-3 text-[#2b1b12]">
+                  <p>
+                    Happy Birthday, my love! If there were a secret little door leading to a thousand different worlds, I would still choose this world every single time—because you are in it.
+                  </p>
+                  <p>
+                    Since the day you arrived on <span class="underline decoration-wavy decoration-[#b91c1c]">9 December 2004</span>, you have brought kindness, laughter, and a sparkle that no Other Mother could ever replicate. Even with real eyes and real hearts, our story feels like pure magic.
+                  </p>
+                  <p>
+                    May this new chapter of your life be stitched together with endless happiness, bold adventures, cozy rainy days, and every dream your heart wishes for. Thank you for being my favorite person, my safe place, and my princess.
+                  </p>
+                </div>
+              </div>
+
+              <div class="mt-4 pt-3 border-t border-dashed border-[#8b5a2b]/50 flex items-center justify-between">
+                <span class="font-letter text-xl sm:text-2xl font-bold text-[#5c2d16]">
+                  Forever yours, with all my heart ♥
+                </span>
+                <!-- Wax Seal Black Button -->
+                <span class="mini-black-button !w-7 !h-7" title="Sealed with a Black Button">
+                  <svg viewBox="0 0 24 24" class="w-4 h-4">
+                    <circle cx="8" cy="8" r="2" fill="#000"/><circle cx="16" cy="8" r="2" fill="#000"/>
+                    <circle cx="8" cy="16" r="2" fill="#000"/><circle cx="16" cy="16" r="2" fill="#000"/>
+                    <line x1="8" y1="8" x2="16" y2="16" stroke="#e06c75" stroke-width="2"/>
+                    <line x1="16" y1="8" x2="8" y2="16" stroke="#e06c75" stroke-width="2"/>
+                  </svg>
+                </span>
+              </div>
+            </div>
+
+            <!-- RIGHT (5 Columns): Stitched Memory Polaroid Gallery -->
+            <div class="lg:col-span-5 flex flex-col justify-between bg-[#0f0d21]/80 rounded-2xl p-4 stitched-card">
+              <div class="flex items-center justify-between mb-2">
+                <h4 class="font-mystery text-base sm:text-lg text-[#f4c430]">
+                  📸 Stitched Memories (Click Me!)
+                </h4>
+              </div>
+
+              <!--
+                ==============================================================
+                HOW TO PUT YOUR 3 MEMORY PICTURES IN THE SEWING BOX:
+                Replace the src="..." URLs in the 3 <img> tags below with your
+                own image filenames (e.g., src="pic1.jpg", src="pic2.jpg", src="pic3.jpg")!
+                ==============================================================
+              -->
+              <div class="grid grid-cols-3 lg:grid-cols-2 gap-3 my-auto">
+
+                <!-- Polaroid 1 -->
+                <div onclick="openLightbox(this)" class="group cursor-pointer bg-[#f8f5e6] p-2 pb-4 rounded-xl shadow-lg transform -rotate-2 hover:rotate-0 hover:scale-105 transition">
+                  <div class="aspect-square overflow-hidden rounded-lg bg-[#1e1b3a]">
+                    <img
+                      src="second.jpg"
+                      alt="Memory 1"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p class="font-letter text-center text-base sm:text-lg text-[#2b1b12] mt-1 font-bold truncate">
+                    Us in Red Light✨
+                  </p>
+                </div>
+
+                <!-- Polaroid 2 -->
+                <div onclick="openLightbox(this)" class="group cursor-pointer bg-[#f8f5e6] p-2 pb-4 rounded-xl shadow-lg transform rotate-2 hover:rotate-0 hover:scale-105 transition">
+                  <div class="aspect-square overflow-hidden rounded-lg bg-[#2c1638]">
+                    <img
+                      src="third.jpg"
+                      alt="Memory 2"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p class="font-letter text-center text-base sm:text-lg text-[#2b1b12] mt-1 font-bold truncate">
+                    The Way We Look At Each Other 🗝️
+                  </p>
+                </div>
+
+                <!-- Polaroid 3 (Spans 2 columns on desktop for balance) -->
+                <div onclick="openLightbox(this)" class="col-span-1 lg:col-span-2 group cursor-pointer bg-[#f8f5e6] p-2 pb-4 rounded-xl shadow-lg transform -rotate-1 hover:rotate-0 hover:scale-[1.03] transition">
+                  <div class="aspect-square lg:aspect-[16/8.5] overflow-hidden rounded-lg bg-[#16213e]">
+                    <img
+                      src="fourth.jpg"
+                      alt="Memory 3"
+                      class="w-full h-full object-cover"
+                    />
+                  </div>
+                  <p class="font-letter text-center text-base sm:text-lg text-[#2b1b12] mt-1 font-bold truncate">
+                    Happy Birthday Princess 🎂
+                  </p>
+                </div>
+
+              </div>
+
+              <p class="text-[11px] text-center text-indigo-300/75 mt-2">
+                Tip: Click any Polaroid photo above to view it up close!
+              </p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       LIGHTBOX MODAL FOR ENLARGING POLAROID PHOTOS (WITH BLACK CLOSE BUTTON)
+       ======================================================================== -->
+  <div id="photo-lightbox" onclick="closeLightbox(event)" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-4">
+    <div class="relative bg-[#f8f5e6] p-3 sm:p-4 pb-6 rounded-2xl max-w-lg w-full shadow-2xl border-4 border-dashed border-[#f4c430]" onclick="event.stopPropagation()">
+      <!-- Black Button Close Trigger -->
+      <button onclick="closeLightbox()" aria-label="Close Photo"
+        class="coraline-btn black-button-round !w-11 !h-11 absolute -top-5 -right-5 text-base font-bold !text-[#e06c75]">
+        ✕
+      </button>
+      <img id="lightbox-img" src="" alt="Enlarged Memory" class="w-full max-h-[65vh] object-contain rounded-xl bg-[#121026]" />
+      <p id="lightbox-caption" class="font-letter text-center text-2xl sm:text-3xl text-[#2b1b12] font-bold mt-3"></p>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+  <footer class="relative z-20 w-full text-center py-2 px-4 text-[11px] text-indigo-300/60">
+    Crafted with stitched threads & midnight stardust for Princess Nur Farahana Syamimie • 09.12.2004
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT LOGIC (PASSCODE, LIVE TIMER, SEWING BOX, MP3 PLAYER, SKY FX)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. PASSCODE LOGIC (PAGE 1 -> PAGE 2)
+       Correct code: 0912
+       ------------------------------------------------------------------------ */
+    const CORRECT_CODE = '0912';
+    let enteredCode = '';
+
+    function updateDigitDisplay() {
+      for (let i = 0; i < 4; i++) {
+        const slot = document.getElementById(`digit-${i}`);
+        if (enteredCode[i]) {
+          slot.textContent = enteredCode[i];
+          slot.classList.add('!border-[#2ecc71]', '!bg-[#1a183b]');
+        } else {
+          slot.textContent = '•';
+          slot.classList.remove('!border-[#2ecc71]', '!bg-[#1a183b]');
+        }
+      }
+    }
+
+    function pressDigit(num) {
+      const msgEl = document.getElementById('passcode-message');
+      msgEl.textContent = '';
+
+      if (enteredCode.length < 4) {
+        enteredCode += num;
+        updateDigitDisplay();
+
+        // Automatically verify once 4 digits are entered
+        if (enteredCode.length === 4) {
+          setTimeout(checkPasscode, 220);
+        }
+      }
+    }
+
+    function clearDigits() {
+      enteredCode = '';
+      updateDigitDisplay();
+      document.getElementById('passcode-message').textContent = '';
+    }
+
+    function checkPasscode() {
+      const msgEl = document.getElementById('passcode-message');
+      const keypadCard = document.getElementById('keypad-card');
+      const doorFrame = document.getElementById('little-door-frame');
+
+      if (enteredCode === CORRECT_CODE) {
+        msgEl.className = 'min-h-[28px] mb-3 text-xs sm:text-sm font-bold text-[#2ecc71] flex items-center justify-center';
+        msgEl.textContent = '✨ Key turned! Stepping through the Little Door... ✨';
+
+        // Intensify portal glow before entering Page 2
+        document.getElementById('portal-tunnel').style.opacity = '1';
+        document.getElementById('portal-tunnel').style.transform = 'scale(1.25)';
+
+        setTimeout(() => {
+          goToPage(2);
+          // Reset portal state in case user comes back
+          document.getElementById('portal-tunnel').style.opacity = '0.55';
+          document.getElementById('portal-tunnel').style.transform = 'scale(1)';
+        }, 850);
+      } else {
+        // Trigger playful Coraline wrong-code warning & shake
+        msgEl.className = 'min-h-[28px] mb-3 text-xs sm:text-sm font-semibold text-[#e06c75] flex items-center justify-center';
+        const wrongMessages = [
+          '🪡 Wrong thread! The Little Door stays locked. Try again!',
+          '🐈‍⬛ The Black Cat shakes his head... Wrong secret code!',
+          '🗝️ Hint: Think of Princess Farahana’s special day (DDMM)...'
+        ];
+        msgEl.textContent = wrongMessages[Math.floor(Math.random() * wrongMessages.length)];
+
+        keypadCard.classList.remove('shake-error');
+        doorFrame.classList.remove('shake-error');
+        void keypadCard.offsetWidth; // trigger reflow
+        keypadCard.classList.add('shake-error');
+        doorFrame.classList.add('shake-error');
+
+        setTimeout(() => {
+          enteredCode = '';
+          updateDigitDisplay();
+        }, 550);
+      }
+    }
+
+    // Allow keyboard number input on Page 1
+    document.addEventListener('keydown', (e) => {
+      const page1Active = document.getElementById('page-1').classList.contains('active');
+      if (!page1Active) return;
+
+      if (e.key >= '0' && e.key <= '9') {
+        pressDigit(e.key);
+      } else if (e.key === 'Backspace' || e.key === 'Delete') {
+        enteredCode = enteredCode.slice(0, -1);
+        updateDigitDisplay();
+      } else if (e.key === 'Enter') {
+        checkPasscode();
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       2. ROOM / PAGE NAVIGATION
+       ------------------------------------------------------------------------ */
+    function goToPage(pageNumber) {
+      const sections = document.querySelectorAll('.page-section');
+      sections.forEach((sec) => {
+        sec.classList.remove('active');
+      });
+
+      const target = document.getElementById(`page-${pageNumber}`);
+      if (target) {
+        target.classList.add('active');
+      }
+
+      const roomTitles = {
+        1: 'Room I: The Little Door',
+        2: 'Room II: Princess Celebration',
+        3: 'Room III: The Sewing Kit Box'
+      };
+      document.getElementById('room-indicator').textContent = roomTitles[pageNumber] || '';
+    }
+
+    /* ------------------------------------------------------------------------
+       3. LIVE AGE TIMER SINCE 9 DECEMBER 2004 (00:00:00)
+       ------------------------------------------------------------------------ */
+    const BIRTH_DATE = new Date(2004, 11, 9, 0, 0, 0); // Month is 0-indexed (11 = December)
+
+    function updateLifeTimer() {
+      const now = new Date();
+
+      let years = now.getFullYear() - BIRTH_DATE.getFullYear();
+      let months = now.getMonth() - BIRTH_DATE.getMonth();
+      let days = now.getDate() - BIRTH_DATE.getDate();
+      let hours = now.getHours() - BIRTH_DATE.getHours();
+      let minutes = now.getMinutes() - BIRTH_DATE.getMinutes();
+      let seconds = now.getSeconds() - BIRTH_DATE.getSeconds();
+
+      if (seconds < 0) {
+        seconds += 60;
+        minutes--;
+      }
+      if (minutes < 0) {
+        minutes += 60;
+        hours--;
+      }
+      if (hours < 0) {
+        hours += 24;
+        days--;
+      }
+      if (days < 0) {
+        const prevMonth = new Date(now.getFullYear(), now.getMonth(), 0);
+        days += prevMonth.getDate();
+        months--;
+      }
+      if (months < 0) {
+        months += 12;
+        years--;
+      }
+
+      const pad = (n) => String(Math.max(0, n)).padStart(2, '0');
+
+      document.getElementById('timer-years').textContent = pad(years);
+      document.getElementById('timer-months').textContent = pad(months);
+      document.getElementById('timer-days').textContent = pad(days);
+      document.getElementById('timer-hours').textContent = pad(hours);
+      document.getElementById('timer-minutes').textContent = pad(minutes);
+      document.getElementById('timer-seconds').textContent = pad(seconds);
+
+      // Total days & hours alive summary
+      const diffMs = now - BIRTH_DATE;
+      const totalDays = Math.floor(diffMs / (1000 * 60 * 60 * 24)).toLocaleString();
+      const totalHours = Math.floor(diffMs / (1000 * 60 * 60)).toLocaleString();
+      document.getElementById('total-days-text').textContent =
+        `✨ That's ${totalDays} magical days (${totalHours} hours) of Princess Nur Farahana Syamimie shining in this world!`;
+    }
+
+    setInterval(updateLifeTimer, 1000);
+    updateLifeTimer();
+
+    /* ------------------------------------------------------------------------
+       4. PAGE 3: SEWING KIT BOX OPEN/CLOSE & POLAROID LIGHTBOX
+       ------------------------------------------------------------------------ */
+    function openSewingBox() {
+      const wrapper = document.getElementById('sewing-kit-wrapper');
+      const lid = document.getElementById('sewing-box-lid');
+      const interior = document.getElementById('sewing-box-interior');
+
+      wrapper.classList.add('sewing-box-open');
+      interior.classList.remove('hidden');
+
+      setTimeout(() => {
+        lid.classList.add('hidden');
+      }, 650);
+    }
+
+    function closeSewingBox() {
+      const wrapper = document.getElementById('sewing-kit-wrapper');
+      const lid = document.getElementById('sewing-box-lid');
+      const interior = document.getElementById('sewing-box-interior');
+
+      lid.classList.remove('hidden');
+      setTimeout(() => {
+        wrapper.classList.remove('sewing-box-open');
+      }, 20);
+
+      setTimeout(() => {
+        interior.classList.add('hidden');
+      }, 650);
+    }
+
+    function openLightbox(cardEl) {
+      const img = cardEl.querySelector('img');
+      const caption = cardEl.querySelector('p');
+      const lightbox = document.getElementById('photo-lightbox');
+
+      document.getElementById('lightbox-img').src = img.src;
+      document.getElementById('lightbox-caption').textContent = caption.textContent;
+
+      lightbox.classList.remove('hidden');
+      lightbox.classList.add('flex');
+    }
+
+    function closeLightbox() {
+      const lightbox = document.getElementById('photo-lightbox');
+      lightbox.classList.add('hidden');
+      lightbox.classList.remove('flex');
+    }
+
+    /* ------------------------------------------------------------------------
+       5. CUSTOM MP3 FILE UPLOADER & AUDIO PLAYER CONTROLS
+       ------------------------------------------------------------------------ */
+    const audioEl = document.getElementById('bg-music');
+    const playPauseLabel = document.getElementById('play-pause-label');
+    const trackNameEl = document.getElementById('track-name');
+
+    // Check if a default src was already set in HTML
+    if (audioEl.getAttribute('src')) {
+      trackNameEl.textContent = audioEl.getAttribute('src');
+    }
+
+    function handleMp3Upload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const fileURL = URL.createObjectURL(file);
+      audioEl.src = fileURL;
+      trackNameEl.textContent = file.name.replace(/\.[^/.]+$/, '');
+
+      audioEl.play()
+        .then(() => {
+          playPauseLabel.textContent = 'Pause';
+        })
+        .catch(() => {
+          playPauseLabel.textContent = 'Play';
+        });
+    }
+
+    function togglePlayMusic() {
+      if (!audioEl.src) {
+        // Trigger file chooser if no MP3 is loaded yet
+        document.getElementById('mp3-file-input').click();
+        return;
+      }
+
+      if (audioEl.paused) {
+        audioEl.play();
+        playPauseLabel.textContent = 'Pause';
+      } else {
+        audioEl.pause();
+        playPauseLabel.textContent = 'Play';
+      }
+    }
+
+    /* ------------------------------------------------------------------------
+       6. SEEING STONE EASTER EGG & CLICK SPARKLE TRAIL
+       ------------------------------------------------------------------------ */
+    function toggleSeeingStone() {
+      document.body.classList.toggle('seeing-stone-active');
+    }
+
+    // Spawn tiny stitched sparkles on click anywhere
+    document.addEventListener('click', (e) => {
+      const sparkle = document.createElement('div');
+      sparkle.className = 'click-sparkle text-sm';
+      sparkle.style.left = `${e.clientX}px`;
+      sparkle.style.top = `${e.clientY}px`;
+      sparkle.textContent = ['✦', '🪡', '✨', '🖤'][Math.floor(Math.random() * 4)];
+      sparkle.style.color = ['#f4c430', '#e06c75', '#6495ed', '#2ecc71'][Math.floor(Math.random() * 4)];
+      document.body.appendChild(sparkle);
+      setTimeout(() => sparkle.remove(), 750);
+    });
+
+    /* ------------------------------------------------------------------------
+       7. ANIMATED OTHER WORLD NIGHT SKY (TWINKLING STARS & GLOWING MOTES)
+       ------------------------------------------------------------------------ */
+    const canvas = document.getElementById('sky-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(90, Math.floor((window.innerWidth * window.innerHeight) / 14000));
+      const colors = ['#f4c430', '#6495ed', '#e06c75', '#ffffff', '#a78bfa'];
+
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          radius: Math.random() * 2.2 + 0.6,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -Math.random() * 0.4 - 0.1,
+          alpha: Math.random() * 0.8 + 0.2,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        });
+      }
+    }
+
+    function animateSky() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+
+        if (p.y < -10) p.y = canvas.height + 10;
+        if (p.x < -10) p.x = canvas.width + 10;
+        if (p.x > canvas.width + 10) p.x = -10;
+
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+        ctx.fillStyle = p.color;
+        ctx.globalAlpha = p.alpha;
+        ctx.fill();
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animateSky);
+    }
+
+    window.addEventListener('resize', () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initParticles();
+      animateSky();
+    };
+  </script>
+</body>
+</html>
